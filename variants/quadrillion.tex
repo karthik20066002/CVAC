@@ -1,11 +1,41 @@
 % Quadrillion Labs -- applied AI and forward-deployed engineering
+\CompactResumetrue
 \geometry{margin=0.55in}
 \renewcommand{\VariantProfile}{%
   \smallskip
-  \noindent Systems and applied AI engineer building research tooling, model execution infrastructure and reproducible evaluation environments. Experience spanning Python backend tooling, operating-system development and end-to-end technical prototyping.\par
+  \noindent Systems and applied AI engineer building model execution infrastructure, research tooling and reproducible evaluation environments.\par
 }
-\newcommand{\VariantWork}{\LossfunkExperience\ParsewaveExperience\XenevaExperience\DRDOExperience}
-\newcommand{\VariantProjects}{\JAAMProject\SentinalCoreProject\EngramProject}
+% Condensed selections preserve the detailed shared macros for other variants.
+\newcommand{\CompactXeneva}{%
+  \ExperienceEntry{Xeneva Private Limited}{2026 - Present}{Head of R\&D (founding engineer)}{Bangalore, India (Remote)}
+  \begin{ResumeItemize}
+    \item Developed buddy and TLSF allocators for Aurora, XenevaOS's hybrid real-time kernel; optimized allocation hot paths.
+    \item Debugged kernel subsystems using QEMU and GDB.
+  \end{ResumeItemize}%
+}
+\newcommand{\CompactDRDO}{%
+  \ExperienceEntry{DRDO Centre for Artificial Intelligence and Robotics (CAIR)}{June 2025 - July 2025}{Security Research Intern}{Bangalore, India}
+  \begin{ResumeItemize}
+    \item Automated security experiments in isolated Docker/QEMU environments with Python tooling and assessment metrics.
+    \item Fixed container-isolation leaks that let one test contaminate the next.
+  \end{ResumeItemize}%
+}
+\newcommand{\CompactJAAM}{%
+  \ProjectEntry{JAAM: Just Another Antenna Modeller}{June 2025 - Present}{Personal Project}{Python, ANTLR, openEMS, Palace, Meep, SCUFF-EM}
+  \begin{ResumeItemize}
+    \item Built a declarative antenna language, typed IR and compiler targeting four numerical solvers.
+    \item Unified solver outputs into versioned result bundles; built a native Linux frontend for model inspection and execution.
+  \end{ResumeItemize}%
+}
+\newcommand{\CompactEngram}{%
+  \ProjectEntry{Engram: Terminal Memory System}{July 2026 - Present}{Personal Project}{Python, Zsh, FastAPI, Supermemory, Ollama}
+  \begin{ResumeItemize}
+    \item Captures shell commands, errors and Git state to restore project context across terminal sessions.
+    \item Integrated local and hosted model providers with automatic fallback and memory extraction.
+  \end{ResumeItemize}%
+}
+\newcommand{\VariantWork}{\LossfunkExperience\ParsewaveExperience\CompactXeneva\CompactDRDO}
+\newcommand{\VariantProjects}{\CompactJAAM\SentinalCoreProject\CompactEngram}
 \newcommand{\VariantAwards}{}
 \newcommand{\VariantSkills}{%
   \SkillCategory{Languages}{Python, C, C++, Go, TypeScript, Bash, SQL}
