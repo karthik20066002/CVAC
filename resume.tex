@@ -40,25 +40,39 @@
 % Default fallback profile; variants may \renewcommand this.
 \newcommand{\VariantProfile}{\GeneralProfile}
 
-% Select a variant to compile.
-% \input{variants/c3ihub}
-% \input{variants/general}
-% \input{variants/lossfunk}
-\input{variants/quadrillion}
+% Override on the command line: \def\ResumeVariant{general}\input{resume}
+\newif\ifCompactResume
+\providecommand{\ResumeVariant}{quadrillion}
+\input{variants/\ResumeVariant}
 
 \begin{document}
 
-\input{src/header}
+\ifCompactResume
+  \input{src/header_compact}
+\else
+  \input{src/header}
+\fi
 \VariantProfile
+\ifCompactResume\else
+  \input{src/education}
+\fi
+
 \ResumeSection{Work Experience}
 \VariantWork
 
 \ResumeSection{Projects}
 \VariantProjects
 
+\ifCompactResume\else
+  \ResumeSection{Awards}
+  \VariantAwards
+\fi
+
 \ResumeSection{Skills}
 \VariantSkills
 
-\input{src/education_compact}
+\ifCompactResume
+  \input{src/education_compact}
+\fi
 
 \end{document}
